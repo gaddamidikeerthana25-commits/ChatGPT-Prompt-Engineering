@@ -1,0 +1,137 @@
+[
+  {
+    "id": 1,
+    "technique": "Zero-shot",
+    "task": "Explain a technical concept",
+    "input": "Explain overfitting in machine learning.",
+    "before_prompt": "Overfitting?",
+    "improved_prompt": "Explain overfitting in machine learning in simple language. Include one everyday analogy and one short example.",
+    "what_to_compare": "Check whether the improved prompt gives a clearer definition, analogy, and example."
+  },
+  {
+    "id": 2,
+    "technique": "Role prompting",
+    "task": "Resume feedback",
+    "input": "A short resume summary for a student applying for an internship.",
+    "before_prompt": "Improve this resume summary.",
+    "improved_prompt": "Act as a senior technical recruiter. Review this student resume summary for clarity, relevance, and evidence. Suggest a revised version without inventing experience: [paste summary].",
+    "what_to_compare": "Compare generic editing with recruiter-focused feedback."
+  },
+  {
+    "id": 3,
+    "technique": "Few-shot",
+    "task": "Classify feedback sentiment",
+    "input": "The app is useful but takes too long to load.",
+    "before_prompt": "Classify the sentiment.",
+    "improved_prompt": "Classify feedback as Positive, Negative, or Mixed. Examples: 'Easy to use!' -> Positive; 'It crashes often.' -> Negative; 'Good features, poor speed.' -> Mixed. Now classify: 'The app is useful but takes too long to load.'",
+    "what_to_compare": "See whether examples make the classification more consistent."
+  },
+  {
+    "id": 4,
+    "technique": "Structured output",
+    "task": "Extract event details",
+    "input": "The workshop is on 18 August at 2 PM in Lab 3.",
+    "before_prompt": "What are the workshop details?",
+    "improved_prompt": "Extract the event details and return valid JSON with exactly these keys: date, time, venue. Use null for missing values. Text: 'The workshop is on 18 August at 2 PM in Lab 3.'",
+    "what_to_compare": "Check whether the improved response follows a predictable structure."
+  },
+  {
+    "id": 5,
+    "technique": "Audience specification",
+    "task": "Simplify an explanation",
+    "input": "Explain an API.",
+    "before_prompt": "Explain APIs.",
+    "improved_prompt": "Explain what an API is to a 12-year-old using a restaurant analogy. Keep it under 100 words.",
+    "what_to_compare": "Compare audience-appropriate language and length."
+  },
+  {
+    "id": 6,
+    "technique": "Output constraints",
+    "task": "Summarisation",
+    "input": "A paragraph about renewable energy.",
+    "before_prompt": "Summarise this paragraph: [text].",
+    "improved_prompt": "Summarise the following text in exactly three bullet points. Each bullet must contain one key idea and use simple language: [paste text].",
+    "what_to_compare": "Check whether the response obeys the requested format."
+  },
+  {
+    "id": 7,
+    "technique": "Stepwise task instructions",
+    "task": "Debugging",
+    "input": "A Python function that returns the wrong result.",
+    "before_prompt": "Fix this code: [code].",
+    "improved_prompt": "Review this Python code. First identify the likely bug, then explain why it occurs, then provide the smallest corrected version, and finally show one test case: [paste code].",
+    "what_to_compare": "Compare whether the structured request makes the diagnosis easier to follow."
+  },
+  {
+    "id": 8,
+    "technique": "Context prompting",
+    "task": "Study planning",
+    "input": "A student has two hours to revise a chapter.",
+    "before_prompt": "Make a study plan.",
+    "improved_prompt": "I have two hours to revise one exam chapter. Create a realistic plan with focused study blocks, short breaks, and a final recall session. Avoid adding resources I have not mentioned.",
+    "what_to_compare": "Check whether context makes the plan more practical."
+  },
+  {
+    "id": 9,
+    "technique": "Persona plus constraints",
+    "task": "Professional email",
+    "input": "Ask a professor for a meeting.",
+    "before_prompt": "Write an email to my professor.",
+    "improved_prompt": "Act as a professional communication coach. Draft a polite email asking a professor for a 15-minute meeting. Keep it under 120 words and leave placeholders for the professor's name and my availability.",
+    "what_to_compare": "Compare tone, completeness, and length."
+  },
+  {
+    "id": 10,
+    "technique": "Delimiter use",
+    "task": "Text rewriting",
+    "input": "A rough paragraph supplied between delimiters.",
+    "before_prompt": "Rewrite this: [text].",
+    "improved_prompt": "Rewrite only the text between <text> tags in a clear, natural style. Preserve its meaning and do not add new facts. <text>[paste paragraph]</text>",
+    "what_to_compare": "Check whether the model focuses on the supplied text and preserves meaning."
+  },
+  {
+    "id": 11,
+    "technique": "Extraction with missing values",
+    "task": "Data extraction",
+    "input": "A short bio that may omit phone number or location.",
+    "before_prompt": "Extract the person's details.",
+    "improved_prompt": "Extract name, role, organisation, email, and phone from this text. Return a table. Write 'Not provided' for missing fields. Do not guess: [paste text].",
+    "what_to_compare": "Check whether missing information is handled without fabrication."
+  },
+  {
+    "id": 12,
+    "technique": "Idea generation",
+    "task": "Generate project ideas",
+    "input": "Beginner Python project ideas.",
+    "before_prompt": "Give me project ideas.",
+    "improved_prompt": "Suggest 8 beginner Python project ideas. For each, include the problem solved, core features, and one skill practised. Avoid projects requiring paid APIs.",
+    "what_to_compare": "Compare usefulness and actionability of the ideas."
+  },
+  {
+    "id": 13,
+    "technique": "Evaluation rubric",
+    "task": "Evaluate an answer",
+    "input": "A draft answer to a question.",
+    "before_prompt": "Is this answer good?",
+    "improved_prompt": "Evaluate this answer on accuracy, clarity, completeness, and relevance. Score each from 1 to 5, explain each score briefly, and suggest the three most important improvements: [paste answer].",
+    "what_to_compare": "Check whether the rubric produces more specific feedback."
+  },
+  {
+    "id": 14,
+    "technique": "Counterexample request",
+    "task": "Understand a rule",
+    "input": "A programming or mathematics rule.",
+    "before_prompt": "Explain this rule.",
+    "improved_prompt": "Explain this rule with one example where it works and one counterexample where it does not apply. Explain the difference: [paste rule].",
+    "what_to_compare": "Check whether the counterexample reveals limitations of the rule."
+  },
+  {
+    "id": 15,
+    "technique": "Iterative refinement",
+    "task": "Improve a draft",
+    "input": "A first draft of a short description.",
+    "before_prompt": "Make this better: [draft].",
+    "improved_prompt": "Improve this draft in two passes. Pass 1: identify unclear or repetitive parts. Pass 2: rewrite it while preserving the original meaning and tone. Show the final version separately: [paste draft].",
+    "what_to_compare": "Compare whether staged revision makes changes easier to inspect."
+  }
+]
